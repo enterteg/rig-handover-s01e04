@@ -87,7 +87,7 @@ describe('GET /digest/:night', () => {
   it("bad-line night renders and says didn't parse", async () => {
     const res = await app.request(`/digest/${BAD}`);
     expect(res.status).toBe(200);
-    expect(await res.text()).toContain("didn't parse");
+    expect(await res.text()).toMatch(/didn(?:'|&#39;)t parse/);
   });
 });
 
