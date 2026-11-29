@@ -29,8 +29,10 @@ jobs:
         env:
           COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
       - name: Save /digest/2026-10-28 as one HTML file
+        # Review is in (plan § 4, ADR 0003): LANE_MARKER stays unset, so the banner reads
+        # "no marker set". Don't put the secret back for this plan.
         env:
-          LANE_MARKER: ${{ secrets.LANE_MARKER }}
+          LANE_MARKER: ''
         run: |
           pnpm start &
           for i in $(seq 30); do curl -sf localhost:8787/health >/dev/null && break; sleep 1; done
